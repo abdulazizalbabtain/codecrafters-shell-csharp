@@ -1,22 +1,45 @@
 class Program
 {
+
+    private static Dictionary<string, Action<string[]>> commands = new Dictionary<string, Action<string[]>>()
+    {
+        {"exit", args => Environment.Exit(0)},
+        {"echo", args => Console.WriteLine(string.Join(" ", args))}
+    };
+
     static void Main()
     {
         while (true)
         {
-            Console.Write("$ ");
-            var command = Console.ReadLine();
-            if (command.ToLower().Equals("exit"))
+            Console.WriteLine("$ ");
+
+            var input_command = Console.ReadLine();
+
+            if (string.IsNullOrWhiteSpace(input_command))
             {
-                break;
-            } 
-            if (command.ToLower().StartsWith("echo "))
-            {
-                Console.WriteLine(command.Substring(5));
+                Console.WriteLine($"{input_command}: command not found");
                 continue;
             }
-            
-            Console.WriteLine($"{command}: command not found");
+
+            var parts = input_command.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            var command = parts[0].ToLower();
+
+            if (string.IsNullOrWhiteSpace(command))
+            {
+                Console.WriteLine($"{command}: command not found");
+                continue;
+            }
+
+            var args = parts.Skip(1).ToArray();
+
+            if(commands.TryGetValue(command, out var action))
+            {
+                action(args);
+            }
+            else
+            {
+                Console.WriteLine($"{command}: command not found");
+            }
         }
     }
 }
