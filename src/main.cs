@@ -5,13 +5,18 @@ class Program
         while (true)
         {
             Console.Write("$ ");
-            var input = Console.ReadLine();
-            if (input.ToLower() == "exit")
+            var command = Console.ReadLine();
+            if (command.ToLower().Equals("exit"))
             {
                 break;
+            } 
+            if (command.ToLower().StartsWith("echo "))
+            {
+                Console.WriteLine(command.Substring(5));
+                continue;
             }
             
-            Console.WriteLine($"{input}: command not found");
+            Console.WriteLine($"{command}: command not found");
         }
     }
 }
