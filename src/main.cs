@@ -6,6 +6,11 @@ class Program
         {
             Console.Write("$ ");
             var input = Console.ReadLine();
+            if (input.ToLower() == "exit")
+            {
+                break;
+            }
+            
             Console.WriteLine($"{input}: command not found");
         }
     }
