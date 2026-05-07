@@ -11,7 +11,7 @@ class Program
     {
         while (true)
         {
-            Console.WriteLine("$ ");
+            Console.Write("$ ");
 
             var input_command = Console.ReadLine();
 
