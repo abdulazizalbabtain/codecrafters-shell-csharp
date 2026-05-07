@@ -7,7 +7,7 @@ class Program
         {"echo", args => Console.WriteLine(string.Join(" ", args))},
         {"type", args =>
         {
-            if(args.Any(e => e == "exit" || e == "echo" || e == "type"))
+            if(args.Any(e => commands.ContainsKey(e)))
             {
                 Console.WriteLine($"{args[0]} is a shell builtin");
             } else
