@@ -36,7 +36,7 @@ class Program
 
             if (string.IsNullOrWhiteSpace(command))
             {
-                Console.WriteLine($"{command}: command not found");
+                Console.WriteLine($"{command}: not found");
                 continue;
             }
 
