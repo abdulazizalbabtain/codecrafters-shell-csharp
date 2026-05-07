@@ -4,7 +4,17 @@ class Program
     private static Dictionary<string, Action<string[]>> commands = new Dictionary<string, Action<string[]>>()
     {
         {"exit", args => Environment.Exit(0)},
-        {"echo", args => Console.WriteLine(string.Join(" ", args))}
+        {"echo", args => Console.WriteLine(string.Join(" ", args))},
+        {"type", args =>
+        {
+            if(args.Any(e => e == "exit" || e == "echo" || e == "type"))
+            {
+                Console.WriteLine($"{args[0]} is a shell builtin");
+            } else
+            {
+                Console.WriteLine($"{args[0]}: command not found");
+            }
+        }}
     };
 
     static void Main()
