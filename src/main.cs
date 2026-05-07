@@ -12,7 +12,7 @@ class Program
                 Console.WriteLine($"{args[0]} is a shell builtin");
             } else
             {
-                Console.WriteLine($"{args[0]}: command not found");
+                Console.WriteLine($"{args[0]}: not found");
             }
         }}
     };
@@ -36,7 +36,7 @@ class Program
 
             if (string.IsNullOrWhiteSpace(command))
             {
-                Console.WriteLine($"{command}: not found");
+                Console.WriteLine($"{command}: command not found");
                 continue;
             }
 
